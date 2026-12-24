@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Database Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>STUDENT</h2>
+                <p>Management System</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">
+                <span class="nav-icon">⌂</span> Dashboard
+            </a>
+            <a href="#students" class="nav-link">
+                <span class="nav-icon">♙</span> Students
+            </a>
+            <a href="#marks" class="nav-link">
+                <span class="nav-icon">▤</span> Marks
+            </a>
+            <a href="#results" class="nav-link">
+                <span class="nav-icon">▥</span> Result Analysis
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-decoration">✦</div>
+            <p>Academic Dashboard</p>
+            <span>Manage. Monitor. Improve.</span>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <div>
+                <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+                <h1>Student Dashboard</h1>
+                <p class="header-subtitle">
+                    Manage student records and track academic performance.
+                </p>
+            </div>
+
+            <div class="header-badge">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+        </header>
+
+
+        <div class="content-container">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">OVERVIEW</p>
+                        <h2>Performance Overview</h2>
+                    </div>
+                    <span class="section-note">Live database statistics</span>
+                </div>
+
+                <div class="dashboard">
+
+                    <div class="card stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Total Students</span>
+                            <span class="stat-icon">♙</span>
+                        </div>
+                        <p id="totalStudents" class="stat-number">0</p>
+                        <span class="stat-caption">Registered students</span>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Average Marks</span>
+                            <span class="stat-icon">％</span>
+                        </div>
+                        <p id="averageMarks" class="stat-number">0</p>
+                        <span class="stat-caption">Overall average</span>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Highest Marks</span>
+                            <span class="stat-icon">↗</span>
+                        </div>
+                        <p id="highestMarks" class="stat-number">0</p>
+                        <span class="stat-caption">Top performance</span>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Lowest Marks</span>
+                            <span class="stat-icon">↘</span>
+                        </div>
+                        <p id="lowestMarks" class="stat-number">0</p>
+                        <span class="stat-caption">Lowest performance</span>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- STUDENT MANAGEMENT -->
+            <section id="students" class="page-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STUDENT RECORDS</p>
+                        <h2>Student Management</h2>
+                    </div>
+                </div>
+
+                <div class="management-grid">
+
+                    <!-- ADD STUDENT -->
+                    <section class="form-section">
+                        <div class="form-title">
+                            <span class="form-icon">＋</span>
+                            <div>
+                                <h3>Add New Student</h3>
+                                <p>Register a new student record</p>
+                            </div>
+                        </div>
+
+                        <form id="studentForm" class="input-grid">
+                            <input type="number" id="student_id" placeholder="Student ID" required>
+                            <input type="text" id="name" placeholder="Student Name" required>
+                            <input type="text" id="department" placeholder="Department" required>
+                            <input type="number" id="semester" placeholder="Semester" min="1" required>
+                            <button type="submit">Add Student</button>
+                        </form>
+                    </section>
+
+
+                    <!-- SEARCH STUDENT -->
+                    <section class="form-section">
+                        <div class="form-title">
+                            <span class="form-icon">⌕</span>
+                            <div>
+                                <h3>Search Student</h3>
+                                <p>Find a student using their ID</p>
+                            </div>
+                        </div>
+
+                        <div class="action-row">
+                            <input type="number" id="searchId" placeholder="Enter Student ID">
+                            <button onclick="searchStudent()">Search</button>
+                        </div>
+
+                        <div id="searchResult" class="result-box"></div>
+                    </section>
+
+
+                    <!-- UPDATE STUDENT -->
+                    <section class="form-section">
+                        <div class="form-title">
+                            <span class="form-icon">✎</span>
+                            <div>
+                                <h3>Update Student</h3>
+                                <p>Modify existing student details</p>
+                            </div>
+                        </div>
+
+                        <div class="input-grid">
+                            <input type="number" id="updateId" placeholder="Student ID">
+                            <input type="text" id="updateName" placeholder="New Name">
+                            <input type="text" id="updateDepartment" placeholder="New Department">
+                            <input type="number" id="updateSemester" placeholder="New Semester" min="1">
+                            <button onclick="updateStudent()">Update Student</button>
+                        </div>
+                    </section>
+
+
+                    <!-- DELETE STUDENT -->
+                    <section class="form-section">
+                        <div class="form-title">
+                            <span class="form-icon">−</span>
+                            <div>
+                                <h3>Delete Student</h3>
+                                <p>Remove a student record</p>
+                            </div>
+                        </div>
+
+                        <div class="action-row">
+                            <input type="number" id="deleteId" placeholder="Enter Student ID">
+                            <button class="danger-button" onclick="deleteStudent()">Delete Student</button>
+                        </div>
+                    </section>
+
+                </div>
+
+
+                <!-- ALL STUDENTS TABLE -->
+                <section class="form-section table-section">
+                    <div class="table-heading">
+                        <div class="form-title">
+                            <span class="form-icon">▤</span>
+                            <div>
+                                <h3>All Students</h3>
+                                <p>View all registered student records</p>
+                            </div>
+                        </div>
+
+                        <button onclick="loadStudents()">View All Students</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Semester</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </section>
+
+
+            <!-- MARKS MANAGEMENT -->
+            <section id="marks" class="page-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ACADEMIC RECORDS</p>
+                        <h2>Marks Management</h2>
+                    </div>
+                </div>
+
+                <div class="management-grid">
+
+                    <!-- ADD MARKS -->
+                    <section class="form-section">
+                        <div class="form-title">
+                            <span class="form-icon">＋</span>
+                            <div>
+                                <h3>Add Student Marks</h3>
+                                <p>Enter marks for all five subjects</p>
+                            </div>
+                        </div>
+
+                        <form id="marksForm" class="input-grid">
+                            <input type="number" id="marksStudentId" placeholder="Student ID" required>
+                            <input type="number" id="dbms" placeholder="DBMS Marks" min="0" max="100" required>
+                            <input type="number" id="daa" placeholder="DAA Marks" min="0" max="100" required>
+                            <input type="number" id="dms" placeholder="DMS Marks" min="0" max="100" required>
+                            <input type="number" id="os" placeholder="OS Marks" min="0" max="100" required>
+                            <input type="number" id="web" placeholder="Web Marks" min="0" max="100" required>
+                            <button type="submit">Add Marks</button>
+                        </form>
+                    </section>
+
+
+                    <!-- UPDATE MARKS -->
+                    <section class="form-section">
+                        <div class="form-title">
+                            <span class="form-icon">✎</span>
+                            <div>
+                                <h3>Update Student Marks</h3>
+                                <p>Update one or more subject marks</p>
+                            </div>
+                        </div>
+
+                        <div class="input-grid">
+                            <input type="number" id="editMarksId" placeholder="Student ID">
+                            <input type="number" id="editDbms" placeholder="New DBMS Marks" min="0" max="100">
+                            <input type="number" id="editDaa" placeholder="New DAA Marks" min="0" max="100">
+                            <input type="number" id="editDms" placeholder="New DMS Marks" min="0" max="100">
+                            <input type="number" id="editOs" placeholder="New OS Marks" min="0" max="100">
+                            <input type="number" id="editWeb" placeholder="New Web Marks" min="0" max="100">
+                            <button onclick="updateMarks()">Update Marks</button>
+                        </div>
+                    </section>
+
+
+                    <!-- SEARCH MARKS -->
+                    <section class="form-section">
+                        <div class="form-title">
+                            <span class="form-icon">⌕</span>
+                            <div>
+                                <h3>Search Student Marks</h3>
+                                <p>Find academic performance by student ID</p>
+                            </div>
+                        </div>
+
+                        <div class="action-row">
+                            <input type="number" id="searchMarksId" placeholder="Enter Student ID">
+                            <button onclick="searchMarks()">Search Marks</button>
+                        </div>
+
+                        <div id="marksSearchResult" class="result-box"></div>
+                    </section>
+
+                </div>
+
+
+                <!-- ALL MARKS TABLE -->
+                <section class="form-section table-section">
+                    <div class="table-heading">
+                        <div class="form-title">
+                            <span class="form-icon">▤</span>
+                            <div>
+                                <h3>All Student Marks</h3>
+                                <p>Subject-wise marks of registered students</p>
+                            </div>
+                        </div>
+
+                        <button onclick="loadMarks()">View Student Marks</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>DBMS</th>
+                                    <th>DAA</th>
+                                    <th>DMS</th>
+                                    <th>OS</th>
+                                    <th>Web</th>
+                                </tr>
+                            </thead>
+                            <tbody id="marksTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </section>
+
+
+            <!-- RESULT ANALYSIS -->
+            <section id="results" class="page-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ACADEMIC PERFORMANCE</p>
+                        <h2>Student Result Analysis</h2>
+                    </div>
+
+                    <button onclick="loadResults()">Calculate Results</button>
+                </div>
+
+                <section class="form-section table-section">
+                    <div class="form-title">
+                        <span class="form-icon">▥</span>
+                        <div>
+                            <h3>Academic Results</h3>
+                            <p>View total marks, average and percentage</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Total / 500</th>
+                                    <th>Average</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+                <span>Student Database Management System</span>
+                <span>Academic Dashboard · 2026</span>
+            </footer>
+
+        </div>
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
