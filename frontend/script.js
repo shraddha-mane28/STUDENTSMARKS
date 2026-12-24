@@ -1,6 +1,6 @@
 const API = window.location.hostname === "localhost"
     ? "http://localhost:3000"
-    : "https://YOUR-BACKEND-URL";
+    : "https://studentsmarks-8h6k.onrender.com";
 
 // VALIDATE MARKS
 function validMarks(values) {
